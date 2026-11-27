@@ -1,6 +1,5 @@
 # dotenv-schema
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/Trysac/u275-dotenv-schema.svg)](https://pkg.go.dev/github.com/Trysac/u275-dotenv-schema)
 [![CI](https://github.com/Trysac/u275-dotenv-schema/workflows/ci/badge.svg)](https://github.com/Trysac/u275-dotenv-schema/actions)
 
 Validate `.env` files against a JSON schema in Go. Strict dotenv parsing, typed rules for `int`, `bool`, `enum`, `url`, `duration` and pattern, secret-safe error messages, and a generated `.env.example`.
