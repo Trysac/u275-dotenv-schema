@@ -41,6 +41,12 @@ Errors: `ErrInputTooLarge`, `ErrSyntax`, and `ErrSchema` are sentinels. `*Syntax
 
 This utility validates the `.env` file itself in CI with line numbers and keeps `.env.example` in sync from the same schema. It does not read the real environment, does not expand variables, and does not load values into the process environment.
 
+## Agent skill
+
+`skill/dotenv-schema/` packages the validator as an Agent Skill (`SKILL.md`) for Claude Code, Codex and Cursor. It bundles a standard-library Python script, so it runs without installing or compiling this package. Copy the folder into your agent's skills directory (for example `~/.claude/skills/`) and ask the agent to validate a `.env` file or generate `.env.example`.
+
+The skill reads only the files you name, never the process environment, and reports key names, line numbers and issue codes without printing values. Its rules, schema format and issue codes E001 to E007 match this package; see `skill/dotenv-schema/references/schema.md`.
+
 ## Documentation
 
 See the [package documentation](https://pkg.go.dev/github.com/Trysac/u275-dotenv-schema) and [docs/SECURITY.md](docs/SECURITY.md).
